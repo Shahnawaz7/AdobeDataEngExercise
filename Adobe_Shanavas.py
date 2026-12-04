@@ -47,3 +47,17 @@ final_df=lead_to_revenue_df.select(concat("lead_base_name",lit(".com")).alias("S
 final_df.display()
 final_df.repartition(1).sort(desc("Revenue")).write.format("csv").option("delimiter","\t").option("header", True).mode("overwrite").save("dbfs:/FileStore/adobe/result.tsv")
 
+            if environment == "uat":
+                self.assertIn('quartz_cron_expression: "0 0 4 * * ?"', source)
+                self.assertIn("timezone_id: America/Chicago", source)
+                self.assertIn("pause_status: UNPAUSED", source)
+            else:
+                self.assertNotIn("schedule:", source)
+
+
+            expected_node = "r5d.2xlarge" if environment == "uat" else "r5d.xlarge"
+            self.assertIn(f"node_type_id: {expected_node}", source)
+            if environment == "uat":
+                self.assertIn("enable_elastic_disk: true", source)
+                self.assertIn("first_on_demand: 1", source)
+
