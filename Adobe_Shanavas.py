@@ -118,3 +118,9 @@ else:
 
 print(pdf[pdf["country_name"] == "Namibia"][["country_code__c", "country_name"]])
 display(df.filter("country_name = 'Namibia'").select("country_code__c", "country_name"))
+
+CALL cap_enterprise_data_tst.common_silver.sp_dim_location(0, rc);
+SELECT rc;
+DESCRIBE cap_enterprise_data_tst.common_silver.dim_location;   -- find the country column name
+SELECT count(*) AS total, count_if(<country_col> IS NULL OR <country_col> IN ('-1','Unknown')) AS no_country
+FROM cap_enterprise_data_tst.common_silver.dim_location;
