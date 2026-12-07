@@ -115,3 +115,6 @@ else:
     df.write.mode("overwrite").insertInto(target)
     print("Loaded", spark.table(target).count(), "rows into", target)
 
+
+print(pdf[pdf["country_name"] == "Namibia"][["country_code__c", "country_name"]])
+display(df.filter("country_name = 'Namibia'").select("country_code__c", "country_name"))
