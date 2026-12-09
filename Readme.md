@@ -1,16 +1,12 @@
-select cap_product_number_rolled,
-       count(*) as items,
-       sum(case when nullif(trim(item_category_rsevl), '') is null then 1 else 0 end) as blank_rsevl,
-       count(distinct nullif(trim(item_category_rsevl), '')) as distinct_rsevl,
-       sum(case when nullif(trim(item_category_product_line), '') is null then 1 else 0 end) as blank_line,
-       count(distinct nullif(trim(item_category_product_line), '')) as distinct_line
+select item_number, product_name, item_type_code, item_type_description,
+       product_subtype_classification, item_category_rsevl, item_category_product_line,
+       insert_data_source_key, update_data_source_key
 from bicom.dim_product_attribute
-where (insert_data_source_key = 7 or update_data_source_key = 7)
-  and trim(item_number) not in ('', '0', '1')
-group by 1
-having (sum(case when nullif(trim(item_category_rsevl), '') is null then 1 else 0 end) > 0
-        and count(distinct nullif(trim(item_category_rsevl), '')) >= 1)
-    or (sum(case when nullif(trim(item_category_product_line), '') is null then 1 else 0 end) > 0
-        and count(distinct nullif(trim(item_category_product_line), '')) >= 1)
-order by blank_rsevl desc
-limit 50;
+where cap_product_number_rolled = 'LN39'
+order by case when nullif(trim(item_category_rsevl), '') is null then 0 else 1 end, item_number;
+
+select cap_product_number_rolled, item_number, product_name, item_type_code,
+       item_category_rsevl, item_category_product_line
+from cap_enterprise_data_tst.common_silver.dim_product_attribute
+where cap_product_number_rolled in ('SW-NL', 'MTC')
+order by 1, 2;
