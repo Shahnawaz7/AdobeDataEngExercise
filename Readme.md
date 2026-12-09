@@ -1,15 +1,5 @@
-select item_type_code,
-       count(*) as total,
-       sum(case when nullif(trim(item_category_rsevl), '') is null then 1 else 0 end) as blank_rsevl,
-       sum(case when nullif(trim(item_category_product_line), '') is null then 1 else 0 end) as blank_line
-from bicom.dim_product_attribute
-where (insert_data_source_key = 7 or update_data_source_key = 7)
-  and trim(item_number) not in ('', '0', '1')
-group by 1
-order by 3 desc;
+Hi Isaac, dim_product_attribute is done in TST and reconciles with prod: 26,879 D365 items vs 26,909 in prod (the 30 difference is newer items not yet in TST D365). A few things for your review:
 
-select item_number, item_type_code, item_category_rsevl, item_category_product_line,
-       insert_data_source_key, update_data_source_key
-from bicom.dim_product_attribute
-where cap_product_number_rolled in ('SW-NL', 'MTC')
-order by 1;
+1. Junk rows in prod: 942 rows (535 blank item numbers inserted nightly Jul 2025 – Oct 2026, plus 391 item "0" and 16 item "1" from the initial load). The source is clean now and no fact rows use them, so they're safe to delete from prod if you want. Our version filters them out.
+2. RSEVL: only FG/program items get RSEVL; specimens and other types stay blank (same in prod). Should specimen items inherit RSEVL from their program, or is blank correct?
+3. Freight row: added it (it came from the initial-load proc). GL key is -1 for now until dim_gl_coa is loaded.
