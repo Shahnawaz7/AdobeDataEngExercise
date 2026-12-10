@@ -1,1 +1,0 @@
-Find every Unity Catalog object owned by Michael Wang (user name contains "miwang"). Query system.information_schema catalogs, schemas, tables, volumes and routines, and return one result with object_type, full name and owner. Also check system.lakeflow.jobs for jobs he created or that run as him (job_id, name, run_as). Only run SELECT queries. Don't change anything.
