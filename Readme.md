@@ -1,1 +1,0 @@
-For the 17 active jobs, show each job's owner (IS_OWNER) and whether any task points to a notebook or file under /Users/miwang@cap.org/. Also map the workspace IDs to workspace names and the service principal IDs b5f59f28… and 623777aa… to their display names. SELECT only.
