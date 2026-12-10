@@ -1,0 +1,1 @@
+UAT for CHG0050419 is validated (Glue job ran, Redshift loaded 2,599 rows). For Prod I've updated CTASK0069248 to Task Type Deployment (assigned to MS Cloud Support / Aparna) with the DA deployment details. Could you move the change to Prod, or let me know if I should use a new Deployment task instead? Thanks!
